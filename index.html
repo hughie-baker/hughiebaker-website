@@ -395,7 +395,12 @@ async function loadPortfolio() {
 
       const descriptionText = document.createElement("p");
       descriptionText.textContent = description;
-
+descriptionText.style.display = "block";
+descriptionText.style.overflow = "visible";
+descriptionText.style.maxHeight = "none";
+descriptionText.style.height = "auto";
+descriptionText.style.webkitLineClamp = "unset";
+descriptionText.style.whiteSpace = "normal";
       content.append(heading, categoryText, descriptionText);
       card.appendChild(content);
       grid.appendChild(card);
