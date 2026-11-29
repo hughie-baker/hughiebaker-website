@@ -358,12 +358,13 @@ async function loadPortfolio() {
       if (parts.length < 3) continue;
 
       const frontmatter = parts[1];
-      const getValue = (key) => {
-        const match = frontmatter.match(new RegExp("^" + key + ":\\s*(.*)$", "m"));
-        return match ? match[1].trim() : "";
-      };
-
-      const title = getValue("title");
+      
+const getValue = (key) => {
+  const match = frontmatter.match(
+    new RegExp("^" + key + ":\\s*([\\s\\S]*?)(?=\\n\\w[\\w-]*:|$)", "m")
+  );
+  return match ? match[1].trim().replace(/\n\s+/g, " ") : "";
+};      const title = getValue("title");
       const category = getValue("category");
       const description = getValue("description");
       const image = getValue("image");
