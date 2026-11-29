@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The personal portfolio of Hughie Baker — wildlife, conservation, advocacy, writing, and purposeful work.">
+  <meta name="theme-color" content="#183c31">
+  <title>Hughie Baker | A Life of Purpose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #183c31;
+      --forest-2: #285442;
+      --sage: #dce7dc;
+      --cream: #f7f5ee;
+      --paper: #fffefa;
+      --ink: #20312a;
+      --muted: #68766e;
+      --gold: #b18a50;
+      --line: #e4e6dc;
+      --shadow: 0 18px 55px rgba(22, 48, 37, .10);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(247,245,238,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(228,230,220,.85); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; letter-spacing: .01em; color: var(--forest); white-space: nowrap; }
+    .navlinks { display: flex; align-items: center; gap: 25px; font-size: .87rem; color: #52635a; }
+    .navlinks a:hover { color: var(--gold); }
+    .nav-cta { border: 1px solid var(--forest); padding: 9px 16px; border-radius: 99px; color: var(--forest); }
+    .menu { display: none; border: 0; background: transparent; color: var(--forest); font-size: 1.5rem; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; background: var(--forest); color: white; min-height: 660px; display: flex; align-items: center; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 78% 35%, rgba(100,132,91,.45), transparent 42%), linear-gradient(120deg, #102d24, #285442); }
+    .hero-inner { position: relative; z-index: 1; padding: 105px 0 115px; max-width: 760px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 700; color: #d5c29d; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-family: var(--serif); font-size: clamp(3.1rem, 7vw, 6.2rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 500; margin: 22px 0; }
+    .hero p { color: #e3e9e2; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 630px; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 21px; border-radius: 99px; font-weight: 700; font-size: .9rem; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: #f7f5ee; color: var(--forest); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.65); color: white; }
+    .section { padding: 105px 0; }
+    .section-head { max-width: 690px; margin-bottom: 48px; }
+    .section-head h2 { font-family: var(--serif); font-size: clamp(2.3rem, 4vw, 3.7rem); line-height: 1.12; font-weight: 500; color: var(--forest); margin: 13px 0 18px; }
+    .section-head p { color: var(--muted); font-size: 1.03rem; }
+    .kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .17em; font-size: .72rem; font-weight: 700; }
+    .intro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 70px; align-items: center; }
+    .intro-copy h2 { font-family: var(--serif); font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.12; font-weight: 500; color: var(--forest); margin: 14px 0 24px; }
+    .intro-copy p { color: var(--muted); }
+    .photo-frame { min-height: 470px; border-radius: 4px 100px 4px 4px; overflow: hidden; position: relative; box-shadow: var(--shadow); background: #cbd7c8; }
+    .photo-placeholder { display: grid; place-items: center; background: radial-gradient(circle at 72% 25%, rgba(177,138,80,.22), transparent 28%), linear-gradient(145deg, #dce7dc, #a9bda9); }
+    .placeholder-inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px; color: var(--forest); }
+    .placeholder-mark { display: grid; place-items: center; width: 104px; height: 104px; border: 1px solid rgba(24,60,49,.45); border-radius: 50%; font-family: var(--serif); font-size: 2.2rem; margin-bottom: 22px; }
+    .placeholder-label { font-family: var(--serif); font-size: 1.45rem; }
+    .placeholder-sub { margin-top: 8px; font-size: .72rem; text-transform: uppercase; letter-spacing: .13em; color: #536c5c; }
+    .mission { background: var(--sage); padding: 82px 0; text-align: center; }
+    .mission blockquote { max-width: 900px; margin: 20px auto 0; font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 3.15rem); line-height: 1.28; color: var(--forest); }
+    .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .pillar { background: var(--paper); border: 1px solid var(--line); padding: 34px; min-height: 255px; transition: transform .2s, box-shadow .2s; }
+    .pillar:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .number { color: var(--gold); font-family: var(--serif); font-size: 1.3rem; }
+    .pillar h3 { color: var(--forest); font-family: var(--serif); font-size: 1.65rem; font-weight: 500; margin: 15px 0 10px; }
+    .pillar p { color: var(--muted); margin-bottom: 0; }
+    .values { background: var(--forest); color: white; }
+    .values .section-head h2 { color: white; }
+    .values .section-head p { color: #d2ded5; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.18); }
+    .value { padding: 32px; background: var(--forest); }
+    .value h3 { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; color: #e8d6b4; }
+    .value p { color: #d2ded5; font-size: .95rem; margin-bottom: 0; }
+    .inspiration { background: #f0eee5; }
+    .quote-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .quote { background: var(--paper); padding: 28px 30px; border-left: 3px solid var(--gold); }
+    .quote p { font-family: var(--serif); font-size: 1.35rem; line-height: 1.45; color: var(--forest); margin-bottom: 12px; }
+    .quote small { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .work-card { background: var(--paper); border: 1px solid var(--line); }
+    .work-visual { height: 160px; display: grid; place-items: center; background: linear-gradient(135deg, #dce7dc, #b7c9b4); color: var(--forest); font-family: var(--serif); font-size: 2rem; letter-spacing: .08em; }
+    .work-card:nth-child(2) .work-visual { background: linear-gradient(135deg, #d9dfce, #a9bda9); }
+    .work-card:nth-child(3) .work-visual { background: linear-gradient(135deg, #eee6d5, #d5c29d); }
+    .work-content { padding: 24px; }
+    .work-content h3 { font-family: var(--serif); color: var(--forest); font-size: 1.45rem; font-weight: 500; margin-bottom: 8px; }
+    .work-content p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
+    .note { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+
+    .feature-section { background: #fffefa; }
+    .feature-section.alt { background: #f0eee5; }
+    .feature-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: stretch; }
+    .feature-copy { background: var(--paper); border: 1px solid var(--line); padding: 38px; }
+    .feature-copy h3 { font-family: var(--serif); color: var(--forest); font-size: 1.7rem; font-weight: 500; margin: 0 0 14px; }
+    .feature-copy p { color: var(--muted); }
+    .feature-copy p:last-child { margin-bottom: 0; }
+    .feature-aside { background: var(--forest); color: white; padding: 38px; display: flex; flex-direction: column; justify-content: center; }
+    .feature-aside .number { color: #e8d6b4; }
+    .feature-aside h3 { color: white; font-family: var(--serif); font-size: 1.8rem; font-weight: 500; margin: 14px 0; }
+    .feature-aside p { color: #d2ded5; margin-bottom: 0; }
+    .feature-list { padding-left: 1.2rem; color: var(--muted); }
+    .feature-list li { margin: 8px 0; }
+    @media (max-width: 850px) { .feature-grid { grid-template-columns: 1fr; } }
+    .contact { background: var(--sage); }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 35px; background: var(--forest); color: white; padding: 55px; }
+    .contact-panel h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.12; font-weight: 500; margin: 12px 0; }
+    .contact-panel p { color: #d2ded5; max-width: 560px; margin-bottom: 0; }
+    footer { background: #102d24; color: #c7d3ca; padding: 27px 0; font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 22px 24px; background: var(--cream); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu { display: block; }
+      .intro-grid { grid-template-columns: 1fr; gap: 35px; }
+      .photo-frame, .photo-frame img { min-height: 360px; }
+      .values-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 38px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .hero { min-height: 600px; }
+      .hero-inner { padding: 85px 0; }
+      .section { padding: 76px 0; }
+      .pillars, .quote-grid, .work-grid { grid-template-columns: 1fr; }
+      .pillar { min-height: auto; }
+      .contact-panel { padding: 30px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">Hughie Baker</a>
+      <button class="menu" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#mission">Mission</a><a href="#pillars">Focus</a><a href="#baseball">Baseball</a><a href="#autism">Autism Advocacy</a><a href="#values">Values</a><a href="#work">Portfolio</a><a class="nav-cta" href="#contact">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">Purpose · Compassion · Conservation</div>
+        <h1>A life of purpose.<br>A world worth protecting.</h1>
+        <p>Working at the intersection of wildlife conservation, storytelling, advocacy, and service — guided by curiosity, compassion, and a deep respect for all living things.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="#about">Discover my story</a>
+          <a class="btn btn-outline" href="#work">Explore my work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap intro-grid">
+        <div class="intro-copy">
+          <div class="kicker">A little about me</div>
+          <h2>Curiosity about the world. Commitment to leave it kinder.</h2>
+          <p>I am building a life around meaningful work, lifelong learning, and service to people, animals, and the natural world. I am especially drawn to wildlife, the places animals call home, and the power of photography and storytelling to help others see why conservation matters.</p>
+          <p>My interests also include autism advocacy, mentorship, sports, writing, public speaking, and the study of law as a tool for protecting animals and the environment.</p>
+          <p>This portfolio is a growing record of that journey: the ideas I care about, the skills I am developing, and the work I hope to contribute. The photography spaces on this site are reserved for authentic images, not AI-generated pictures.</p>
+          <a class="btn" style="background:var(--forest);color:white;margin-top:12px" href="#mission">Read my mission</a>
+        </div>
+        <div class="photo-frame photo-placeholder" role="img" aria-label="Reserved space for Hughie Baker's own nature photography">
+          <div class="placeholder-inner">
+            <span class="placeholder-mark">HB</span>
+            <span class="placeholder-label">A place for your own photography</span>
+            <span class="placeholder-sub">Wildlife · Landscapes · The natural world</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="mission">
+      <div class="wrap">
+        <div class="kicker">My mission</div>
+        <blockquote>“To advance global wildlife conservation through photography, writing, and public speaking; share sports knowledge while building a sustainable career; and serve as a dedicated advocate for autism spectrum awareness.”</blockquote>
+      </div>
+    </section>
+
+    <section class="section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Where I am focused</div>
+          <h2>Four pillars. One purpose.</h2>
+          <p>These are the areas I am committed to learning, building, and contributing to over time.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar"><div class="number">01 / IMAGE & STORY</div><h3>Wildlife Photography</h3><p>Developing photographic craft and ethical field practices, using powerful images to deepen appreciation for wildlife and support conservation.</p></article>
+          <article class="pillar"><div class="number">02 / PLANET & PLACE</div><h3>Conservation & Environmental Stewardship</h3><p>Supporting habitat protection, responsible research, biodiversity, and practical efforts to care for the places and species with which we share the planet.</p></article>
+          <article class="pillar"><div class="number">03 / IDEAS & IMPACT</div><h3>Sustainable Enterprise</h3><p>Exploring responsible business, creative partnerships, fine-art licensing, and sustainable ways to support long-term service and philanthropy.</p></article>
+          <article class="pillar"><div class="number">04 / WORDS & JUSTICE</div><h3>Authorship & Legal Advocacy</h3><p>Developing as a writer and communicator, with a long-term interest in legal education and animal and environmental law.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section feature-section" id="baseball">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Discipline · Teamwork · Perseverance</div>
+          <h2>Baseball: a journey of growth.</h2>
+          <p>Baseball is an important part of my story — a sport that has challenged me, taught me, and given me another way to connect with people.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-copy">
+            <h3>More than a game</h3>
+            <p>My experience as a collegiate baseball player has helped shape my understanding of commitment, patience, resilience, and being part of a team. I value the lessons that come from showing up, continuing to learn, and supporting the people around me.</p>
+            <p>As an autistic athlete, I am proud to represent autistic people in collegiate sports. To my knowledge, I am the only autistic baseball player competing in the NCAA this year. I hope my journey helps broaden people's understanding of who can belong and succeed in college athletics.</p>
+            <p>I have experience in the outfield and at first base, and I continue to appreciate the strategy, preparation, and shared effort that make baseball meaningful.</p>
+            <p>Sports are also an opportunity to bring people together. I am interested in the stories behind the game and in communicating the positive role athletics can play in people's lives.</p>
+          </div>
+          <aside class="feature-aside">
+            <div class="number">A CONTINUING JOURNEY</div>
+            <h3>Compete with character.</h3>
+            <p>My goal is to approach baseball with humility, sportsmanship, determination, and respect — values that matter well beyond the field.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-section alt" id="autism">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Awareness · Acceptance · Inclusion</div>
+          <h2>Autism advocacy: making room for every way of being.</h2>
+          <p>I want to help build a world where autistic people are understood, respected, included, and supported in pursuing meaningful lives.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-aside">
+            <div class="number">A MORE INCLUSIVE WORLD</div>
+            <h3>Different ways of thinking deserve respect.</h3>
+            <p>Autism advocacy should be rooted in listening, dignity, acceptance, and the recognition that every person has their own strengths, needs, and aspirations.</p>
+            <p>As an autistic NCAA baseball player, I want to use my experience to help make collegiate athletics more welcoming and to show that autistic people belong in every arena of life. To my knowledge, I am the only autistic baseball player competing in the NCAA this year.</p>
+          </div>
+          <div class="feature-copy">
+            <h3>From awareness to understanding</h3>
+            <p>Awareness is a starting point. I care about moving beyond stereotypes and helping people understand the diversity of autistic experiences. That means listening to autistic voices, respecting individual differences, and recognizing that support should be shaped around the person.</p>
+            <p>I am interested in using communication, public speaking, writing, and community involvement to encourage:</p>
+            <ul class="feature-list">
+              <li>Acceptance and respect rather than judgment or stigma.</li>
+              <li>More welcoming schools, workplaces, teams, and communities.</li>
+              <li>Meaningful opportunities for autistic people to contribute and thrive.</li>
+              <li>Greater understanding of different communication styles, strengths, and support needs.</li>
+            </ul>
+            <p>This is an area of advocacy I hope to keep learning about and contributing to through thoughtful conversation and service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values" id="values">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What guides me</div>
+          <h2>Character is the foundation.</h2>
+          <p>The work matters. The way we do the work matters just as much.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value"><h3>Kindness</h3><p>Lead with patience, empathy, and respect. Treat people and animals with dignity.</p></article>
+          <article class="value"><h3>Mindfulness</h3><p>Be present, listen carefully, and approach challenges with steadiness and care.</p></article>
+          <article class="value"><h3>Faith & humility</h3><p>Let faith, gratitude, and a sense of wonder shape how I serve and how I live.</p></article>
+          <article class="value"><h3>Integrity</h3><p>Choose honesty and ethical conduct, especially when no one is watching.</p></article>
+          <article class="value"><h3>Learning</h3><p>Stay curious, welcome growth, and keep developing practical skills and understanding.</p></article>
+          <article class="value"><h3>Stewardship</h3><p>Care for creation and work toward a future where people, wildlife, and habitats can thrive.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section inspiration">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Sources of inspiration</div>
+          <h2>Wisdom worth carrying forward.</h2>
+          <p>Teachers, spiritual traditions, and examples of service that encourage a life of compassion and purpose.</p>
+        </div>
+        <div class="quote-grid">
+          <article class="quote"><p>“There are three ways to ultimate success: The first way is to be kind. The second way is to be kind. The third way is to be kind.”</p><small>Fred Rogers · Kindness</small></article>
+          <article class="quote"><p>“Smile, breathe and go slowly.”</p><small>Thich Nhat Hanh · Mindfulness</small></article>
+          <article class="quote"><p>“Look at the birds of the air…”</p><small>Matthew 6:26 · Faith and creation</small></article>
+          <article class="quote"><p>“Plans to give you hope and a future.”</p><small>Jeremiah 29:11 · Hope</small></article>
+        </div>
+        <p class="note">Scripture excerpts are shortened for this portfolio. Quote attributions and exact wording should be verified before publication.</p>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Selected work & developing interests</div>
+          <h2>A portfolio in progress.</h2>
+          <p>This space will grow as projects, photographs, writing, and speaking work take shape.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card"><div class="work-visual" aria-hidden="true">01</div><div class="work-content"><h3>Wildlife & Photography</h3><p>Field photography, visual storytelling, and images that celebrate the beauty and individuality of wild animals.</p></div></article>
+          <article class="work-card"><div class="work-visual" aria-hidden="true">02</div><div class="work-content"><h3>Conservation & Nature</h3><p>Exploring habitat protection, biodiversity, environmental responsibility, and ways to make a practical difference.</p></div></article>
+          <article class="work-card"><div class="work-visual" aria-hidden="true">03</div><div class="work-content"><h3>Writing & Communication</h3><p>Essays, public speaking, and long-form projects that connect compassion, faith, science, and the living world.</p></div></article>
+        </div>
+        <p class="note">These are portfolio categories, not claims of completed projects. Replace the numbered visual spaces with your own photographs or other authentic, properly credited photography. No AI-generated images are used.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div><div class="eyebrow">Let's connect</div><h2>Good work begins<br>with a conversation.</h2><p>Interested in conservation, photography, advocacy, writing, sports, or a shared commitment to making a positive difference? I would be glad to connect.</p></div>
+          <a class="btn btn-light" href="mailto:hello@hughiebaker.com">Get in touch ↗</a>
+        </div>
+        <p class="note">Before publishing: replace the sample email address with a public contact address you control.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Hughie Baker. All rights reserved.</span><span>Rooted in kindness. Committed to the living world.</span></div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function toggleMenu() {
+      const nav = document.getElementById("navlinks");
+      const button = document.querySelector(".menu");
+      const isOpen = nav.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(isOpen));
+    }
+    document.querySelectorAll("#navlinks a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("navlinks").classList.remove("open");
+      document.querySelector(".menu").setAttribute("aria-expanded", "false");
+    }));
+  </script>
+</body>
+</html>
