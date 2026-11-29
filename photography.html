@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Photography | Hughie Baker</title>
+  <meta name="description" content="Explore Hughie Baker's original photography celebrating wildlife, forests, oceans, and the natural world.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: #26352b;
+      background: #f7f8f3;
+      line-height: 1.7;
+    }
+    header {
+      text-align: center;
+      padding: 65px 20px 45px;
+      background: #e8eee5;
+    }
+    h1 { font-size: 2.8rem; margin-bottom: 8px; }
+    header p { font-size: 1.1rem; }
+    nav { margin-top: 24px; }
+    nav a {
+      color: #365d43;
+      margin: 0 12px;
+      text-decoration: none;
+    }
+    main { max-width: 1050px; margin: auto; padding: 45px 22px; }
+    .intro { text-align: center; max-width: 750px; margin: 0 auto 45px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .photo {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 14px #00000010;
+    }
+    .placeholder {
+      height: 230px;
+      display: grid;
+      place-items: center;
+      background: #e5e9df;
+      color: #526451;
+      text-align: center;
+      padding: 20px;
+    }
+    .caption { padding: 18px; }
+    .caption h2 { font-size: 1.25rem; margin: 0 0 5px; }
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #e8eee5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Photography</h1>
+    <p>Celebrating the beauty of the natural world</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="photography.html">My Photography</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>A World Worth Cherishing</h2>
+      <p>
+        Through my own photography, I hope to share the wonder of wildlife,
+        forests, oceans, and all the living things that make our planet
+        extraordinary. Each photograph is an opportunity to slow down,
+        look closer, and appreciate the beauty of creation.
+      </p>
+    </section>
+
+    <section class="gallery">
+      <article class="photo">
+        <div class="placeholder">Your wildlife photograph</div>
+        <div class="caption">
+          <h2>Wildlife</h2>
+          <p>Celebrating the remarkable animals with whom we share our planet.</p>
+        </div>
+      </article>
+
+      <article class="photo">
+        <div class="placeholder">Your rainforest photograph</div>
+        <div class="caption">
+          <h2>Forests & Rainforests</h2>
+          <p>Discovering the beauty and life within Earth's forests.</p>
+        </div>
+      </article>
+
+      <article class="photo">
+        <div class="placeholder">Your ocean photograph</div>
+        <div class="caption">
+          <h2>Oceans & Marine Life</h2>
+          <p>Exploring the extraordinary world beneath the waves.</p>
+        </div>
+      </article>
+
+      <article class="photo">
+        <div class="placeholder">Your landscape photograph</div>
+        <div class="caption">
+          <h2>Landscapes</h2>
+          <p>Finding beauty in the many places and landscapes of our world.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© Hughie Baker | Photography & the Natural World</p>
+  </footer>
+</body>
+</html>
