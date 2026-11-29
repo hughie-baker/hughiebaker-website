@@ -1,0 +1,61 @@
+media:
+  - name: images
+    label: Portfolio Images
+    input: media/images
+    output: /media/images
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+
+  - name: documents
+    label: Portfolio Documents
+    input: media/documents
+    output: /media/documents
+    categories: [document]
+
+content:
+  - name: portfolio
+    label: My Portfolio
+    type: collection
+    path: content/portfolio
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Wildlife & Photography
+            - Conservation & Nature
+            - Writing & Communication
+            - Other
+
+      - name: description
+        label: Description
+        type: text
+
+      - name: image
+        label: Project Photo
+        type: image
+        options:
+          media: images
+
+      - name: document
+        label: Optional PDF or Document
+        type: file
+        options:
+          media: documents
+
+      - name: link
+        label: Project Website or Link
+        type: string
+
+      - name: published
+        label: Show on Website
+        type: boolean
+
+      - name: body
+        label: Additional Details
+        type: rich-text
