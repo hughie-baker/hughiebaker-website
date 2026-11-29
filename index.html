@@ -402,7 +402,11 @@ descriptionText.style.height = "auto";
 descriptionText.style.webkitLineClamp = "unset";
 descriptionText.style.whiteSpace = "normal";
       content.append(heading, categoryText, descriptionText);
-      card.appendChild(content);
+card.style.height = "auto";
+card.style.minHeight = "0";
+card.style.overflow = "visible";
+content.style.height = "auto";
+content.style.overflow = "visible";card.appendChild(content);
       grid.appendChild(card);
     }
 
