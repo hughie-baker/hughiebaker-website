@@ -14,11 +14,15 @@
       --forest: #183c31;
       --forest-2: #285442;
       --sage: #dce7dc;
-      --cream: #f7f5ee;
+      --cream: #fbf8ef;
       --paper: #fffefa;
       --ink: #20312a;
       --muted: #68766e;
-      --gold: #b18a50;
+      --gold: #d6a63f;
+      --ocean: #176b83;
+      --turquoise: #38a6a1;
+      --coral: #d9785c;
+      --sunshine: #f0c75e;
       --line: #e4e6dc;
       --shadow: 0 18px 55px rgba(22, 48, 37, .10);
       --serif: "Playfair Display", Georgia, serif;
@@ -38,7 +42,8 @@
     .nav-cta { border: 1px solid var(--forest); padding: 9px 16px; border-radius: 99px; color: var(--forest); }
     .menu { display: none; border: 0; background: transparent; color: var(--forest); font-size: 1.5rem; cursor: pointer; }
     .hero { position: relative; overflow: hidden; background: var(--forest); color: white; min-height: 660px; display: flex; align-items: center; }
-    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 78% 35%, rgba(100,132,91,.45), transparent 42%), linear-gradient(120deg, #102d24, #285442); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,43,36,.94) 0%, rgba(13,43,36,.78) 48%, rgba(13,43,36,.30) 100%), url("https://commons.wikimedia.org/wiki/Special:FilePath/067_Mountain_gorilla_at_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg?width=1800") center 42% / cover no-repeat; }
+    .hero::after { content: ""; position: absolute; width: 310px; height: 310px; right: 7%; bottom: -170px; border: 2px solid rgba(240,199,94,.55); border-radius: 50%; box-shadow: 0 0 0 24px rgba(56,166,161,.16), 0 0 0 50px rgba(217,120,92,.12); pointer-events: none; }
     .hero-inner { position: relative; z-index: 1; padding: 105px 0 115px; max-width: 760px; }
     .eyebrow { text-transform: uppercase; letter-spacing: .19em; font-size: .72rem; font-weight: 700; color: #d5c29d; }
     h1, h2, h3, p { margin-top: 0; }
@@ -93,6 +98,35 @@
     .work-content p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
     .note { font-size: .8rem; color: var(--muted); margin-top: 18px; }
 
+    .gallery-section { background: linear-gradient(145deg, #e8f2ed 0%, #f9f4e8 52%, #e4f1f2 100%); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .gallery-card { grid-column: span 2; overflow: hidden; background: white; border-radius: 5px 42px 5px 5px; box-shadow: 0 14px 34px rgba(22,48,37,.10); }
+    .gallery-card:nth-child(4), .gallery-card:nth-child(5) { grid-column: span 3; }
+    .gallery-card:nth-child(1) { border-bottom: 5px solid var(--forest-2); }
+    .gallery-card:nth-child(2) { border-bottom: 5px solid var(--coral); }
+    .gallery-card:nth-child(3) { border-bottom: 5px solid var(--turquoise); }
+    .gallery-card:nth-child(4) { border-bottom: 5px solid var(--gold); }
+    .gallery-card:nth-child(5) { border-bottom: 5px solid var(--ocean); }
+    .gallery-card img { width: 100%; height: 245px; object-fit: cover; transition: transform .45s ease; }
+    .gallery-card:hover img { transform: scale(1.045); }
+    .gallery-caption { padding: 17px 19px 19px; }
+    .gallery-caption h3 { font-family: var(--serif); color: var(--forest); font-size: 1.25rem; font-weight: 500; margin: 0 0 5px; }
+    .gallery-caption p { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 0; }
+    .gallery-caption a { color: var(--ocean); text-decoration: underline; text-underline-offset: 2px; }
+    .section-head .kicker { color: var(--ocean); }
+    .pillar:nth-child(2) { border-top: 4px solid var(--turquoise); }
+    .pillar:nth-child(3) { border-top: 4px solid var(--coral); }
+    .pillar:nth-child(4) { border-top: 4px solid var(--gold); }
+    .mission { background: linear-gradient(110deg, #dceee7, #e3f0f2 55%, #f8edcf); }
+    .inspiration { background: linear-gradient(120deg, #f0eee5, #f7e9df); }
+    .quote:nth-child(2) { border-color: var(--turquoise); }
+    .quote:nth-child(3) { border-color: var(--coral); }
+    .quote:nth-child(4) { border-color: var(--ocean); }
+    .feature-section.alt { background: linear-gradient(120deg, #eef3e9, #f8f0e1); }
+    @media (max-width: 850px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } .gallery-card, .gallery-card:nth-child(4), .gallery-card:nth-child(5) { grid-column: span 1; } }
+    @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-card, .gallery-card:nth-child(4), .gallery-card:nth-child(5) { grid-column: span 1; } .gallery-card img { height: 230px; } }
+
+
     .feature-section { background: #fffefa; }
     .feature-section.alt { background: #f0eee5; }
     .feature-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: stretch; }
@@ -140,7 +174,7 @@
       <a class="brand" href="#home">Hughie Baker</a>
       <button class="menu" aria-label="Open navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
       <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#mission">Mission</a><a href="#pillars">Focus</a><a href="#baseball">Baseball</a><a href="#autism">Autism Advocacy</a><a href="#values">Values</a><a href="photography.html">My Photography</a><a class="nav-cta" href="#contact">Connect</a>
+        <a href="#about">About</a><a href="#mission">Mission</a><a href="#pillars">Focus</a><a href="#gallery">Gallery</a><a href="#baseball">Baseball</a><a href="#autism">Autism Advocacy</a><a href="#values">Values</a><a href="photography.html">My Photography</a><a class="nav-cta" href="#contact">Connect</a>
       </nav>
     </div>
   </header>
@@ -215,6 +249,38 @@
           <p>The book will explore animal compassion, veganism, wildlife conservation, rainforests, oceans, and our responsibility to care for creation. It will also bring together science and spirituality, drawing inspiration from God, Christianity, Zen Buddhism, and individuals whose lives have demonstrated extraordinary kindness, wisdom, and service.</p>
           <p>I also hope to travel to some of the remarkable places that inspire this project, including Tanzania, the rainforests of Costa Rica and Australia, Ningaloo Reef, the Great Barrier Reef, and Shark Bay. I want to experience these places firsthand and deepen my understanding of the wildlife, ecosystems, and communities that make them extraordinary.</p>
           <p>My hope is to create something that inspires people to live with greater compassion, appreciate the beauty of life, and recognize that all living things deserve our consideration and respect.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">The living world</div>
+          <h2>Places and wildlife that inspire me.</h2>
+          <p>From the forests of Africa and Costa Rica to the extraordinary reefs of Western Australia, these images reflect the natural world I hope to explore, understand, and help protect.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/067_Mountain_gorilla_at_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg?width=1100" alt="Mountain gorilla in Bwindi Impenetrable Forest National Park, Uganda" loading="lazy">
+            <div class="gallery-caption"><h3>Mountain Gorillas</h3><p>© Giles Laurent · <a href="https://commons.wikimedia.org/wiki/File:067_Mountain_gorilla_at_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_Family_in_Tanzania.jpg?width=1100" alt="Family of African elephants in Tanzania" loading="lazy">
+            <div class="gallery-caption"><h3>Tanzania's Elephants</h3><p>Photo: Floodmfx · <a href="https://commons.wikimedia.org/wiki/File:Elephant_Family_in_Tanzania.jpg" target="_blank" rel="noopener noreferrer">Photo source</a> · CC0 public domain dedication</p></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Costa_Rica_rainforest.jpg?width=900" alt="Lush tropical rainforest in Costa Rica" loading="lazy">
+            <div class="gallery-caption"><h3>Costa Rica's Rainforests</h3><p>Photo: eflon · <a href="https://commons.wikimedia.org/wiki/File:Costa_Rica_rainforest.jpg" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></p></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_Sea_Turtle,_Ningaloo_Reef.jpg?width=1200" alt="Green sea turtle surfacing at Ningaloo Reef, Western Australia" loading="lazy">
+            <div class="gallery-caption"><h3>Ningaloo Reef</h3><p>Photo: Nicole McLachlan · <a href="https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle,_Ningaloo_Reef.jpg" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></div>
+          </article>
+          <article class="gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Great_Barrier_Reef_Coral.jpg?width=1200" alt="Colorful coral beneath the water at the Great Barrier Reef" loading="lazy">
+            <div class="gallery-caption"><h3>Great Barrier Reef</h3><p>Photo: Camille Gerstenhaber · <a href="https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_Coral.jpg" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p></div>
+          </article>
         </div>
       </div>
     </section>
