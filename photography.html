@@ -1,102 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hughie Baker's photography, celebrating wildlife, forests, oceans, and the natural world.">
+  <meta name="theme-color" content="#183c31">
   <title>My Photography | Hughie Baker</title>
-  <meta name="description" content="Explore Hughie Baker's original photography celebrating wildlife, forests, oceans, and the natural world.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --forest: #183c31;
+      --forest-2: #285442;
+      --sage: #dce7dc;
+      --cream: #fbf8ef;
+      --paper: #fffefa;
+      --ink: #20312a;
+      --muted: #68766e;
+      --gold: #d6a63f;
+      --ocean: #176b83;
+      --line: #e4e6dc;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, serif;
-      color: #26352b;
-      background: #f7f8f3;
-      line-height: 1.7;
-    }
-    header {
-      text-align: center;
-      padding: 65px 20px 45px;
-      background: #e8eee5;
-    }
-    h1 { font-size: 2.8rem; margin-bottom: 8px; }
-    header p { font-size: 1.1rem; }
-    nav { margin-top: 24px; }
-    nav a {
-      color: #365d43;
-      margin: 0 12px;
-      text-decoration: none;
-    }
-    main { max-width: 1050px; margin: auto; padding: 45px 22px; }
-    .intro { text-align: center; max-width: 750px; margin: 0 auto 45px; }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-    }
-    .photo {
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 3px 14px #00000010;
-    }
-    .placeholder {
-      height: 230px;
-      display: grid;
-      place-items: center;
-      background: #e5e9df;
-      color: #526451;
-      text-align: center;
-      padding: 20px;
-    }
-    .caption { padding: 18px; }
-    .caption h2 { font-size: 1.25rem; margin: 0 0 5px; }
-    footer {
-      text-align: center;
-      padding: 30px;
-      background: #e8eee5;
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: rgba(247,245,238,.94); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--forest); font: 700 1.25rem var(--serif); }
+    .nav a:last-child { color: var(--ocean); font-size: .9rem; font-weight: 600; }
+    header { padding: 76px 20px 66px; text-align: center; background: linear-gradient(125deg, #e8f2ed, #f8f1df 58%, #e4f1f2); }
+    .eyebrow { color: var(--ocean); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin: 12px 0; color: var(--forest); font: 500 clamp(2.8rem, 6vw, 4.8rem)/1.1 var(--serif); }
+    header p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+    main { padding: 70px 0 90px; }
+    .intro { max-width: 720px; margin: 0 auto 42px; text-align: center; }
+    .intro h2 { margin-bottom: 12px; color: var(--forest); font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.2 var(--serif); }
+    .intro p { color: var(--muted); }
+    .gallery { display: flex; justify-content: center; }
+    .photo { width: min(100%, 720px); margin: 0; overflow: hidden; border-radius: 5px 48px 5px 5px; background: var(--paper); box-shadow: 0 18px 48px rgba(22,48,37,.10); }
+    .photo img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain; background: #e8eee5; }
+    figcaption { padding: 16px 20px; color: var(--muted); font-size: .9rem; }
+    footer { padding: 26px 20px; background: #102d24; color: #c7d3ca; text-align: center; font-size: .82rem; }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1080px); }
+      header { padding: 58px 18px 50px; }
+      main { padding: 52px 0 68px; }
+      .photo { border-top-right-radius: 30px; }
     }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Hughie Baker</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+
   <header>
+    <div class="eyebrow">Photography · The Natural World</div>
     <h1>My Photography</h1>
     <p>Celebrating the beauty of the natural world</p>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="photography.html">My Photography</a>
-    </nav>
   </header>
 
-  <main>
+  <main class="wrap">
     <section class="intro">
       <h2>A World Worth Cherishing</h2>
-      <p>
-        Through my own photography, I hope to share the wonder of wildlife,
-        forests, oceans, and all the living things that make our planet
-        extraordinary. Each photograph is an opportunity to slow down,
-        look closer, and appreciate the beauty of creation.
-      </p>
+      <p>Through my own photography, I hope to share the wonder of wildlife, forests, oceans, and all the living things that make our planet extraordinary. Each photograph is an opportunity to slow down, look closer, and appreciate the beauty of creation.</p>
     </section>
 
-   <section class="gallery" style="display:flex;justify-content:center;background:transparent;">
-  <article class="photo" style="width:50%;max-width:600px;background:transparent;box-shadow:none;">
-    <img src="/media/images/DSC_6878-1.jpeg"
-         alt="Flower photographed by Hughie Baker"
-         style="width:100%;height:auto;display:block;object-fit:contain;">
-  </article>
-</section>
-
-      
-      
-
-      
+    <section class="gallery" aria-label="Photography portfolio">
+      <figure class="photo">
+        <img src="media/images/DSC_6878-1.jpeg" alt="Flower photographed by Hughie Baker" loading="lazy">
+        <figcaption>A quiet detail from the natural world.</figcaption>
+      </figure>
     </section>
   </main>
 
-  <footer>
-    <p>© Hughie Baker | Photography & the Natural World</p>
-  </footer>
+  <footer>© Hughie Baker · Photography &amp; the Natural World</footer>
 </body>
 </html>
